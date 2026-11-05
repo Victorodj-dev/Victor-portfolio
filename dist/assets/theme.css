@@ -1,0 +1,59 @@
+/* Fixed dark tokens override the exported device-only colour rules. */
+html[data-theme=dark] { --site-bg:#080808; --site-fg:#e5e5e5; --site-muted:#999; --site-soft:#1c1c1c; color-scheme:dark; }
+html[data-theme] { background:var(--site-bg); }
+html[data-theme] body,html[data-theme] .information-footer {
+  --token-d794ee9b-e334-4cd0-a7c7-9ca9d4ce2167:var(--site-fg)!important;
+  --token-1000dd73-bde8-4ac7-9fb1-7ba3d170cea9:var(--site-muted)!important;
+  --token-e53dc5d9-c7b0-4885-9cc3-75b0357dc9f7:var(--site-bg)!important;
+  --token-69057be9-2581-42a9-b066-337bbfec8c07:var(--site-fg)!important;
+  color:var(--site-fg); background:var(--site-bg); color-scheme:inherit;
+}
+html[data-theme] :is(.information-page,.information-bottom,.portrait-story,.information-footer,.information-footer footer,.information-masthead) { background:var(--site-bg)!important; color:var(--site-fg); }
+html[data-theme] :is(#hero .framer-text,footer .framer-btr6vd p) { color:var(--site-fg)!important; }
+html[data-theme] :is(.information-muted,.information-details h2,.portrait-caption-title,.portrait-caption-count [data-portrait-count],.folio-scroll-cue,#hero .framer-we6gv p) { color:var(--site-muted)!important; }
+html[data-theme] .portrait-caption-count { background:var(--site-soft); color:var(--site-fg); }
+html[data-theme]:is(.page-transition-leaving,.page-transition-arriving)::after { background:var(--site-bg); }
+/* Only palette properties change; imagery, layout, and the fluid canvas stay intact. */
+body,.information-page,.information-bottom,.information-footer,.information-masthead,.portrait-story,footer { transition:background-color .3s ease,color .3s ease; }
+/* Group the page links with the wordmark; keep Contact at the right edge. */
+nav.framer-yk3ex1 { overflow:visible!important; }
+nav .framer-mki3a6 { flex-wrap:nowrap!important; gap:24px; }
+nav .framer-mki3a6 > .framer-185dgfl { flex:1 1 auto; width:auto; justify-content:flex-start; gap:24px; }
+nav .framer-185dgfl > .framer-1m5wfrv { gap:24px; }
+nav .framer-185dgfl > .framer-1xkfd2-container { margin-inline-start:auto; }
+nav :is(.framer-1yjgcro-container,.framer-e9bvma-container,.framer-ac8487-container,.framer-1xkfd2-container) { min-width:0; width:max-content!important; height:30px!important; display:flex!important; align-items:center!important; }
+nav .framer-mki3a6 a { display:flex!important; align-items:center!important; justify-content:center!important; flex-direction:row!important; padding:0!important; height:30px!important; }
+nav :is(.framer-odvqf8,.framer-1iub7hg,.framer-15qsjhv) { position:static!important; height:auto!important; width:max-content!important; display:block!important; }
+nav p.framer-text { white-space:nowrap; margin:0!important; padding:0!important; }
+.nav-blogs { position:relative; flex:none; }
+.nav-blogs-trigger {
+  display:flex; align-items:center; height:30px; padding:0; border:0; background:none;
+  color:#fff; font:500 16px/1.3 "Funnel Sans", "Funnel Sans Placeholder", sans-serif;
+  opacity:.7; cursor:help;
+}
+.nav-blogs-status {
+  position:absolute; z-index:1; top:100%; left:50%; transform:translateX(-50%);
+  padding:5px 9px; border-radius:5px; color:#111; background:#eee;
+  font:500 12px/1.3 "Funnel Sans", sans-serif; white-space:nowrap; visibility:hidden;
+}
+.nav-blogs:is(:hover,:focus-within) .nav-blogs-trigger { opacity:1; }
+.nav-blogs:is(:hover,:focus-within) .nav-blogs-status { visibility:visible; }
+@media(max-width:1199px) { .nav-blogs-trigger { font-size:15px; } }
+@media(max-width:999px) { nav.framer-yk3ex1 { padding:16px 20px!important; } }
+@media(max-width:599px) {
+  nav.framer-yk3ex1 { padding:16px 12px!important; }
+  nav .framer-mki3a6,nav .framer-185dgfl,nav .framer-1m5wfrv { gap:9px!important; }
+  nav :is(p.framer-text,.nav-blogs-trigger) { font-size:13px!important; }
+}
+@media(max-width:389px) {
+  nav.framer-yk3ex1 { padding-inline:10px!important; }
+  nav .framer-mki3a6,nav .framer-185dgfl,nav .framer-1m5wfrv { gap:7px!important; }
+  nav :is(p.framer-text,.nav-blogs-trigger) { font-size:11px!important; }
+}
+
+/* White selection with black text on the dark palette. */
+html[data-theme=dark] { --selection-ink:#000; --selection-fill:#fff; }
+::selection { color:var(--selection-ink,#fff); background:var(--selection-fill,#000); text-shadow:none; }
+
+/* Match selection through the navigation blend layer. */
+nav::selection,nav ::selection { color:#000; background:#fff; }

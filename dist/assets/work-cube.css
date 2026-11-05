@@ -1,0 +1,28 @@
+/* Work gallery: the reference’s diagonal reveal with opposing zoom and tilt. */
+.work-cube {
+  width:calc(100% - 40px); max-width:600px;
+  margin:80px auto 0; position:relative;
+}
+.work-cube-viewport {
+  position:relative; width:100%; aspect-ratio:20/13;
+  overflow:hidden; background:#101010;
+  isolation:isolate;
+}
+.work-cube-stage {
+  position:absolute; inset:0;
+}
+.work-cube-face {
+  position:absolute; inset:0; margin:0; overflow:hidden;
+  z-index:2; clip-path:polygon(0% 0%,100% 0%,100% 100%,0% 100%);
+}
+.work-cube-face.is-next { z-index:1; clip-path:polygon(100% 0%,100% 0%,100% 100%,100% 100%); }
+.work-cube-face img { display:block; width:100%; height:100%; object-fit:cover; transform-origin:0 0; }
+.work-cube-progress { position:absolute; z-index:3; top:8px; left:8px; right:8px; display:flex; gap:3px; }
+.work-cube-progress button { position:relative; flex:1; min-width:0; height:16px; padding:0; border:0; cursor:pointer; background:none; }
+.work-cube-progress button::before,.work-cube-progress i { content:""; position:absolute; top:7px; left:0; width:100%; height:1px; background:rgb(255 255 255 / .3); }
+.work-cube-progress i { background:#fff; transform:scaleX(var(--work-progress,0)); transform-origin:left; }
+.work-cube-progress button:focus-visible { outline:1px solid #fff; outline-offset:2px; }
+.work-cube-pause { position:absolute; bottom:12px; right:12px; z-index:4; border:0; padding:8px 12px; background:#161616d9; color:#fff; font-family:inherit; font-size:12px; line-height:1.4; opacity:0; cursor:pointer; }
+.work-cube-pause:focus-visible { opacity:1; outline:1px solid #fff; }
+@media(max-width:809px) { .work-cube { margin-top:56px; } }
+@media(prefers-reduced-motion:reduce) { .work-cube-stage { transform:none; } .work-cube-face { transform:none; } .work-cube-face.is-next { display:none; } }

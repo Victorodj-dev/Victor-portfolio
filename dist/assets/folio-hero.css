@@ -1,0 +1,83 @@
+/* Selected Works folio hero. Same line-reveal timings as Information. */
+body[data-page=works] .framer-1wa0sf9 { padding-top:0!important; }
+.information-masthead {
+  display:grid; grid-template-columns:minmax(0,42fr) minmax(0,58fr);
+  align-items:start; align-content:center; column-gap:clamp(16px,3vw,48px);
+  container-type:inline-size;
+  --folio-type:clamp(30px,min(7.1vw,7.4cqw,13svh),168px);
+  min-height:80svh; width:calc(100% + 40px); margin:0 -20px;
+  padding:clamp(76px,16svh,150px) 20px 64px;
+  box-sizing:border-box; background:#080808; color:#d4d4d4;
+}
+.information-masthead-name,.information-masthead-edition {
+  margin:0; font:400 var(--folio-type)/1.06 "Funnel Sans",Helvetica,Arial,sans-serif;
+  letter-spacing:-.07em;
+}
+.information-masthead-edition { text-align:right; }
+.information-masthead .information-masthead-folio {
+  display:flex; align-items:center; gap:.18em; padding-inline-start:20px;
+}
+.information-masthead-folio svg { width:.8em; height:.7em; flex:none; }
+.information-masthead .masthead-line-mask {
+  display:block; overflow:clip; padding:.16em .1em; margin:-.16em -.1em;
+}
+.information-masthead .masthead-line-mask + .masthead-line-mask { margin-block-start:-.1em; }
+.information-masthead [data-masthead-line] { display:block; white-space:nowrap; will-change:transform,opacity; }
+.information-masthead .information-masthead-folio[data-masthead-line] { display:flex; }
+.folio-motion-pending [data-masthead-line] { visibility:hidden; }
+@media(max-width:809px) {
+  .information-masthead {
+    --folio-type:clamp(24px,min(9vw,8svh),76px);
+    grid-template-columns:minmax(0,1fr); row-gap:clamp(18px,4svh,36px);
+    padding:clamp(64px,12svh,120px) 20px 54px;
+  }
+  .information-masthead-name,.information-masthead-edition { text-align:center; }
+  .information-masthead .information-masthead-folio { justify-content:center; padding-inline-start:0; }
+  .information-masthead-folio svg { display:none; }
+}
+@media(prefers-reduced-motion:reduce) { .folio-motion-pending [data-masthead-line] { visibility:visible; } }
+body[data-page=works] .framer-w4hjzy { overflow:visible; gap:0; }
+
+/* Pin the folio hero while the project list scrolls over it. */
+body[data-page=works] .framer-1h0jzuz,
+body[data-page=works] .framer-1wa0sf9,
+body[data-page=works] .framer-w4hjzy { overflow:visible!important; }
+body[data-page=works] .information-masthead {
+  position:sticky;
+  top:0;
+  z-index:0;
+  flex-shrink:0;
+}
+body[data-page=works] .framer-v1pnpm {
+  position:relative;
+  isolation:isolate;
+  z-index:3;
+  background:var(--token-e53dc5d9-c7b0-4885-9cc3-75b0357dc9f7,#f5f3ee);
+}
+body[data-page=works] .framer-v1pnpm::before {
+  content:"";
+  position:absolute;
+  inset:0 -20px;
+  z-index:-1;
+  background:var(--token-e53dc5d9-c7b0-4885-9cc3-75b0357dc9f7,#f5f3ee);
+  pointer-events:none;
+}
+
+.folio-scroll-cue {
+  position:absolute;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:#a0a0a0;
+  font-size:14px;
+  line-height:1.4;
+  text-decoration:none;
+  transition:color .25s ease;
+}
+.folio-scroll-cue:hover,.folio-scroll-cue:focus-visible { color:#fff; }
+#selected-projects { scroll-margin-top:88px; }
+@media(max-width:809px) { .folio-scroll-cue { bottom:18px; font-size:12px; } }
