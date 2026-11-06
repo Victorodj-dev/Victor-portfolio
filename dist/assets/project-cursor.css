@@ -1,0 +1,25 @@
+.project-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 7px 12px;
+  background: rgba(80, 80, 80, .65);
+  color: #fff;
+  font: 400 16px/1.2 "Funnel Sans", Helvetica, Arial, sans-serif;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .12s ease, visibility .12s;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  a[data-project-link], a[data-project-link] * { cursor: none !important; }
+  .project-cursor.is-visible { opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-cursor { transition: none; }
+}
