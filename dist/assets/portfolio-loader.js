@@ -73,7 +73,8 @@
   if (page) page.inert = true;
   const portrait = document.querySelector('#hero .fluid-fallback img');
   Promise.allSettled([
-    document.fonts.load('500 96px "Funnel Display"'),
+    document.fonts.load('600 100px "Funnel Display"'),
+    document.fonts.load('300 20px "Funnel Sans"'),
     portrait?.decode(),
   ]).then(() => { assetsReady = true; });
 
