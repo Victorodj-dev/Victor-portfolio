@@ -6,6 +6,7 @@
   const counter = loader.querySelector('.portfolio-loader__count');
   const count = loader.querySelector('.portfolio-loader__value');
   const previousCount = loader.querySelector('.portfolio-loader__previous');
+  const projects = [...loader.querySelectorAll('.portfolio-loader__swatch img')];
   const page = document.querySelector('#main');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const minimumTime = 2250;
@@ -16,6 +17,22 @@
   let finishing = false;
   let frame = 0;
   let progress = 0;
+  let activeProject;
+  const readyProjects = new Set();
+
+  const showProject = milestoneIndex => {
+    const target = Math.floor(milestoneIndex * projects.length / milestones.length);
+    for (let index = target; index >= 0; index--) {
+      const project = projects[index];
+      if (!readyProjects.has(project)) continue;
+      if (project !== activeProject) {
+        activeProject?.classList.remove('is-current');
+        project.classList.add('is-current');
+        activeProject = project;
+      }
+      break;
+    }
+  };
 
   const rollTo = value => {
     if (value === progress) return;
@@ -67,14 +84,20 @@
     }
     const index = Math.min(milestones.length - 1, Math.floor(fraction * milestones.length));
     rollTo(milestones[index]);
+    showProject(index);
     frame = requestAnimationFrame(paint);
   };
 
   if (page) page.inert = true;
+  const projectLoads = projects.map(project => {
+    if (project.dataset.src) project.src = project.dataset.src;
+    return project.decode().then(() => readyProjects.add(project)).catch(() => {});
+  });
   const portrait = document.querySelector('#hero .fluid-fallback img');
   Promise.allSettled([
     document.fonts.load('600 100px "Funnel Display"'),
     document.fonts.load('300 20px "Funnel Sans"'),
+    projectLoads[0],
     portrait?.decode(),
   ]).then(() => { assetsReady = true; });
 
