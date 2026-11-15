@@ -125,6 +125,7 @@
             waitAtMost(Promise.allSettled(images.map(img=>img.decode())),900)
           ]);
         }
+        if (window.portfolioLoaderEntrance) await window.portfolioLoaderEntrance;
         const layoutReady=document.fonts.status==='loaded';
         revealEntry(layoutReady);
         if(layoutReady)prepared.forEach(result=>{
