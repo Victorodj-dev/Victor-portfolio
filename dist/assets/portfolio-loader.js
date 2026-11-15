@@ -3,15 +3,34 @@
   if (!root.classList.contains('portfolio-loading')) return;
 
   const loader = document.querySelector('.portfolio-loader');
+  const counter = loader.querySelector('.portfolio-loader__count');
   const count = loader.querySelector('.portfolio-loader__value');
+  const previousCount = loader.querySelector('.portfolio-loader__previous');
   const page = document.querySelector('#main');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const minimumTime = 1900;
-  const maximumTime = 2800;
+  const minimumTime = 2250;
+  const maximumTime = 3050;
+  const milestones = [0, 9, 27, 39, 52, 64, 78, 89];
+  const rollTiming = { duration: 205, easing: 'cubic-bezier(.22, .75, .28, 1)' };
   let assetsReady = false;
   let finishing = false;
   let frame = 0;
-  let progress = -1;
+  let progress = 0;
+
+  const rollTo = value => {
+    if (value === progress) return;
+    previousCount.textContent = String(progress);
+    count.textContent = String(value);
+    progress = value;
+    previousCount.animate([
+      { transform: 'translateY(0)', visibility: 'visible' },
+      { transform: 'translateY(-100%)', visibility: 'visible' },
+    ], rollTiming);
+    count.animate([
+      { transform: 'translateY(100%)' },
+      { transform: 'translateY(0)' },
+    ], rollTiming);
+  };
 
   const releasePage = () => {
     if (page) page.inert = false;
@@ -23,13 +42,14 @@
   const finish = () => {
     if (finishing) return;
     finishing = true;
-    count.textContent = '100';
+    counter.style.setProperty('--counter-travel', '0');
+    rollTo(100);
     window.setTimeout(() => {
       loader.classList.add('is-leaving');
       window.finishPortfolioLoader();
       loader.addEventListener('transitionend', releasePage, { once: true });
       window.setTimeout(releasePage, 850);
-    }, 100);
+    }, 360);
   };
 
   const paint = now => {
@@ -38,13 +58,15 @@
       return;
     }
     const elapsed = now - start;
+    const fraction = Math.min(1, elapsed / minimumTime);
+    const travel = fraction * fraction * (3 - 2 * fraction);
+    counter.style.setProperty('--counter-travel', String(1 - travel));
     if (elapsed >= maximumTime || (elapsed >= minimumTime && assetsReady)) {
       finish();
       return;
     }
-    const fraction = Math.min(1, elapsed / minimumTime);
-    const value = Math.min(98, Math.floor(100 * (1 - (1 - fraction) ** 1.55)));
-    if (value !== progress) count.textContent = String(progress = value);
+    const index = Math.min(milestones.length - 1, Math.floor(fraction * milestones.length));
+    rollTo(milestones[index]);
     frame = requestAnimationFrame(paint);
   };
 
@@ -62,7 +84,6 @@
       releasePage();
     }
   });
-  loader.classList.add('is-running');
   const start = performance.now();
   frame = requestAnimationFrame(paint);
 })();

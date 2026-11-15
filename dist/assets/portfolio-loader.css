@@ -49,25 +49,29 @@
 }
 
 .portfolio-loader__count {
-  justify-self: end;
+  position: absolute;
+  top: var(--loader-inset);
+  right: var(--loader-inset);
   display: flex;
   align-items: flex-start;
   font-size: clamp(48px, 14vw, 220px);
   font-variant-numeric: tabular-nums;
-  transform: translateY(calc(100% + var(--loader-inset)));
+  line-height: 1.06;
+  transform: translateY(calc((100dvh - var(--loader-inset) - max(var(--loader-inset), env(safe-area-inset-bottom)) - 100%) * var(--counter-travel, 1)));
 }
+
+.portfolio-loader__digits {
+  display: inline-grid;
+  overflow: hidden;
+  text-align: right;
+}
+
+.portfolio-loader__digits > span { grid-area: 1 / 1; }
+.portfolio-loader__previous { visibility: hidden; }
 
 .portfolio-loader__unit {
   margin: .12em 0 0 .12em;
   font-size: .38em;
-}
-
-.portfolio-loader.is-running .portfolio-loader__count {
-  animation: portfolio-loader-count 1.55s cubic-bezier(.18, .78, .27, 1) both;
-}
-
-@keyframes portfolio-loader-count {
-  to { transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
