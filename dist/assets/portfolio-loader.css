@@ -28,40 +28,6 @@
 
 .portfolio-loader__identity { justify-self: start; }
 
-.portfolio-loader__frame {
-  position: relative;
-  width: min(clamp(118px, 20vw, 290px), 42vh);
-  aspect-ratio: 20 / 13;
-  margin-bottom: clamp(10px, 1.3vw, 20px);
-  overflow: hidden;
-  isolation: isolate;
-  background: #151515;
-}
-
-.portfolio-loader__frame img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-}
-
-.portfolio-loader__frame .is-current { opacity: 1; }
-
-.portfolio-loader__frame .is-entering {
-  z-index: 1;
-  opacity: 1;
-  animation: portfolio-loader-image .34s cubic-bezier(.2, .75, .25, 1) both;
-}
-
-@keyframes portfolio-loader-image {
-  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transform: scale(1.06); }
-  50% { clip-path: polygon(0 0, 68% 0, 37% 100%, 0 100%); }
-  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1); }
-}
-
 .portfolio-loader__name,
 .portfolio-loader__count {
   font-family: "Funnel Display", sans-serif;
@@ -72,14 +38,23 @@
   white-space: nowrap;
 }
 
-.portfolio-loader__name { font-size: clamp(22px, 3.2vw, 53px); }
+.portfolio-loader__name {
+  font-size: clamp(30px, 8.7vw, 152px);
+}
+
+.portfolio-loader__role {
+  margin-top: clamp(7px, .8vw, 14px);
+  font: 400 clamp(12px, 1.1vw, 17px)/1.2 "Funnel Sans", sans-serif;
+  color: #d4d4d4;
+}
 
 .portfolio-loader__count {
   justify-self: end;
   display: flex;
   align-items: flex-start;
-  font-size: clamp(54px, 14vw, 220px);
+  font-size: clamp(48px, 14vw, 220px);
   font-variant-numeric: tabular-nums;
+  transform: translateY(calc(100% + var(--loader-inset)));
 }
 
 .portfolio-loader__unit {
@@ -88,11 +63,10 @@
 }
 
 .portfolio-loader.is-running .portfolio-loader__count {
-  animation: portfolio-loader-count .65s cubic-bezier(.22, 1, .36, 1) both;
+  animation: portfolio-loader-count 1.55s cubic-bezier(.18, .78, .27, 1) both;
 }
 
 @keyframes portfolio-loader-count {
-  from { transform: translateY(115%); }
   to { transform: translateY(0); }
 }
 
