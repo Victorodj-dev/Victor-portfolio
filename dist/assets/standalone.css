@@ -29,7 +29,7 @@ footer .framer-btr6vd p { color:var(--token-d794ee9b-e334-4cd0-a7c7-9ca9d4ce2167
 .fluid-fallback img { transform:none; }
 .fluid-fallback .hero-fluid-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; }
 .fluid-fallback[data-fluid-active] .hero-fluid-canvas { opacity:1; }
-.framer-tMOHX .framer-hv8ki4 { height:auto; min-height:100svh; justify-content:flex-end; padding-bottom:20px; overflow:visible; }
+.framer-tMOHX .framer-hv8ki4 { height:auto; min-height:100svh; padding-bottom:48px; overflow:visible; }
 .framer-tMOHX .framer-upmpoi { flex-shrink:0; }
 /* Retain the original project panels, sticky compositions and three breakpoints. */
 [data-project-card] [data-framer-name="Image / Video Wrapper"] { transition:transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -111,7 +111,7 @@ a[href^="/works/"]:focus-visible { outline-offset:-5px; }
   nav .framer-185dgfl { min-width:0; max-width:100%; }
   nav .framer-1m5wfrv { gap:16px; }
   nav p.framer-text { font-size:14px!important; }
-  .framer-tMOHX .framer-hv8ki4 { position:relative; padding-top:110px; }
+  .framer-tMOHX .framer-hv8ki4 { position:relative; padding-top:110px; padding-bottom:44px; }
   .framer-tMOHX .framer-upmpoi { max-width:600px; height:auto; aspect-ratio:600/359; }
   footer { scroll-margin-top:75px; }
 }
