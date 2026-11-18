@@ -121,7 +121,7 @@ a[href^="/works/"]:focus-visible { outline-offset:-5px; }
   }
   .framer-tMOHX .framer-upmpoi {
     width:100%; max-width:600px; flex:1 1 0; height:auto; min-height:0;
-    max-height:32svh; aspect-ratio:auto;
+    max-height:none; aspect-ratio:auto;
   }
   .framer-tMOHX .framer-kts61g { display:none; }
   .framer-tMOHX :is(.framer-1i7gr1,.framer-5ezay7,.framer-5v7mhw) { min-width:0; max-width:100%; }
@@ -132,7 +132,7 @@ a[href^="/works/"]:focus-visible { outline-offset:-5px; }
     font-size:16px; line-height:1.3; white-space:normal;
   }
   #hero .page-reveal-content { white-space:normal; }
-  .framer-tMOHX .framer-we6gv { flex:none; margin-top:auto!important; padding:0; }
+  .framer-tMOHX .framer-we6gv { flex:none; margin-top:0!important; padding:0; }
   #hero .framer-we6gv p { font-size:12px; line-height:1.3; }
   /* Browser chrome must not resize every project during a touch scroll. */
   .framer-IASbz[data-project-card] { height:100svh!important; }
