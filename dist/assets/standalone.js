@@ -17,15 +17,23 @@
   updateClock();
   setInterval(updateClock,30000);
   // Load only visible previews, avoiding concurrent downloads for hidden variants.
+  const mobile=matchMedia('(max-width:809.98px)');
   const videos = [...document.querySelectorAll('video')];
+  const visibleVideos=new Set();
+  const playPreview=video=>{
+    const rect=video.getBoundingClientRect();
+    const backdrop=mobile.matches&&video.closest('.framer-75yplg');
+    if(visibleVideos.has(video)&&rect.width>0&&rect.height>0&&!backdrop&&!reduced.matches&&!document.hidden){
+      video.muted=true;
+      video.play().catch(()=>{});
+    } else video.pause();
+  };
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({target,isIntersecting}) => {
-      if (isIntersecting && !reduced.matches && document.visibilityState==='visible') {
-        target.muted=true;
-        target.play().catch(()=>{});
-      } else target.pause();
+      if(isIntersecting)visibleVideos.add(target);else visibleVideos.delete(target);
+      playPreview(target);
     });
-  },{rootMargin:'180px'});
+  },{rootMargin:'0px'});
   videos.forEach(video=>{
     video.removeAttribute('autoplay');
     video.muted=true;
@@ -34,14 +42,21 @@
   const pauseAll=()=>videos.forEach(video=>video.pause());
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden) pauseAll();
-    else videos.forEach(video=>{
-      const r=video.getBoundingClientRect();
-      if(r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&!reduced.matches)video.play().catch(()=>{});
-    });
+    else visibleVideos.forEach(playPreview);
   });
   reduced.addEventListener('change',()=>{
-    if(reduced.matches)pauseAll();
+    if(reduced.matches)pauseAll();else visibleVideos.forEach(playPreview);
   });
+  mobile.addEventListener('change',()=>videos.forEach(playPreview));
+  // Measure only when the intro's content changes, never during a scroll frame.
+  const homeHero=document.querySelector('body[data-page="home"] #hero');
+  if(homeHero) {
+    const heroSize=new ResizeObserver(([entry])=>{
+      const height=entry.borderBoxSize?.[0]?.blockSize??homeHero.offsetHeight;
+      homeHero.style.setProperty('--home-hero-height',`${height}px`);
+    });
+    heroSize.observe(homeHero);
+  }
   // Load the portrait's local fluid renderer only on the home page.
   const portrait=document.querySelector('.fluid-fallback');
   if(portrait) {
@@ -65,6 +80,7 @@
     card,foreground:card.querySelector('.framer-3omie4'),
     backgrounds:[...card.querySelectorAll('.framer-75yplg [style*="transform-origin:50% 50%"]')]
   }));
+  const visibleShowcases=new Set();
   let frame=0;
   const paintScroll=()=>{
     frame=0;
@@ -72,36 +88,51 @@
       const progress=Math.min(distance,Math.max(0,-stage.getBoundingClientRect().top));
       track.style.transform=`translate3d(${-progress}px,0,0)`;
     }
-    showcases.forEach(({card,foreground,backgrounds})=>{
-      const r=card.getBoundingClientRect();
-      if(!foreground)return;
-      if(reduced.matches||!r.width||r.bottom<=0||r.top>=innerHeight){
-        foreground.style.transform='none';
-        if(reduced.matches)backgrounds.forEach(media=>media.style.transform='scale(1.2)');
-        return;
-      }
+    // Mobile project pinning is entirely native CSS sticky positioning.
+    if(mobile.matches)return;
+    // Read all visible geometry before writing transforms to avoid forced layouts.
+    const layouts=[...visibleShowcases].map(item=>({...item,r:item.card.getBoundingClientRect()}));
+    layouts.forEach(({foreground,backgrounds,r})=>{
+      if(!foreground||reduced.matches||!r.width||r.bottom<=0||r.top>=innerHeight)return;
       // Keep the preview at the viewport's center. The full-height section's clipping
       // edge wipes it into the following project, as in the supplied recording.
-      const pin=innerHeight*.5-(r.top+r.height*.5);
+      const viewport=mobile.matches?r.height:innerHeight;
+      const pin=viewport*.5-(r.top+r.height*.5);
       foreground.style.transform=`translate3d(0,${pin}px,0)`;
-      const shift=Math.max(-28,Math.min(28,(r.top+r.height*.5-innerHeight*.5)*.055));
-      backgrounds.forEach(media=>media.style.transform=`translateY(${shift}px) scale(1.2)`);
+      if(!mobile.matches){
+        const shift=Math.max(-28,Math.min(28,(r.top+r.height*.5-viewport*.5)*.055));
+        backgrounds.forEach(media=>media.style.transform=`translateY(${shift}px) scale(1.2)`);
+      }
     });
   };
   const requestPaint=()=>{if(!frame)frame=requestAnimationFrame(paintScroll);};
-  const paintWithScroll=()=>{
-    if(frame)cancelAnimationFrame(frame);
-    paintScroll();
+  const showcaseObserver=new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{
+      const item=showcases.find(({card})=>card===target);
+      if(isIntersecting&&target.getBoundingClientRect().width>0)visibleShowcases.add(item);
+      else visibleShowcases.delete(item);
+    });
+    requestPaint();
+  });
+  showcases.forEach(({card})=>showcaseObserver.observe(card));
+  const resetMotion=()=>{
+    showcases.forEach(({foreground,backgrounds})=>{
+      if(foreground)foreground.style.transform='none';
+      backgrounds.forEach(media=>media.style.transform='scale(1.2)');
+    });
+    requestPaint();
   };
   addEventListener('scroll',requestPaint,{passive:true});
   addEventListener('resize',()=>{sizeScroll();requestPaint();},{passive:true});
-  reduced.addEventListener('change',()=>{sizeScroll();requestPaint();});
+  reduced.addEventListener('change',()=>{sizeScroll();resetMotion();});
+  mobile.addEventListener('change',resetMotion);
   sizeScroll();
   document.fonts.ready.then(()=>{sizeScroll();requestPaint();});
   requestPaint();
   // Shared smooth scrolling and restrained reveals on every page.
-  import('/assets/smooth-scroll.js?v=b8b71f166534').then(async ({initSmoothScroll})=>{
+  import('/assets/smooth-scroll.js?v=mobile-native-1').then(async ({initSmoothScroll})=>{
     await window.siteTransitionReady;
-    initSmoothScroll(reduced,paintWithScroll);
+    initSmoothScroll(reduced,requestPaint);
   }).catch(()=>{});
 })();
+

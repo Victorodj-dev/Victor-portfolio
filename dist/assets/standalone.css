@@ -111,8 +111,26 @@ a[href^="/works/"]:focus-visible { outline-offset:-5px; }
   nav .framer-185dgfl { min-width:0; max-width:100%; }
   nav .framer-1m5wfrv { gap:16px; }
   nav p.framer-text { font-size:14px!important; }
-  .framer-tMOHX .framer-hv8ki4 { position:relative; padding-top:110px; padding-bottom:44px; }
+  /* A tall intro scrolls to its bottom before pinning, so every line stays readable. */
+  .framer-tMOHX .framer-hv8ki4 {
+    position:sticky;
+    top:min(0px,calc(100svh - var(--home-hero-height,100svh)));
+    padding-top:110px; padding-bottom:44px;
+  }
   .framer-tMOHX .framer-upmpoi { max-width:600px; height:auto; aspect-ratio:600/359; }
+  /* Browser chrome must not resize every project during a touch scroll. */
+  .framer-IASbz[data-project-card] { height:100svh!important; }
+  /* Extend the sticky track beyond the clipping panel. The browser pins the
+     foreground throughout entry and exit without per-frame JavaScript transforms. */
+  .framer-IASbz[data-project-card] .framer-1vx72v1 {
+    position:absolute; inset-inline:0; top:-100svh; height:300svh; align-content:start;
+  }
+  .framer-IASbz[data-project-card] .framer-3omie4 {
+    position:sticky; top:0; height:100svh; transform:none!important;
+  }
+  /* The poster supplies the soft backdrop; only the foreground video needs decoding. */
+  .framer-IASbz[data-project-card] .framer-75yplg { filter:brightness(.6) blur(10px)!important; }
+  .framer-IASbz[data-project-card] .framer-1k182ja { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
   footer { scroll-margin-top:75px; }
 }
 @media(max-width:374px) {
@@ -128,6 +146,10 @@ a[href^="/works/"]:focus-visible { outline-offset:-5px; }
   .fluid-fallback .hero-fluid-canvas { display:none!important; }
   body[data-page=about] .framer-92o3i-container { display:none!important; }
   body[data-page=about] .framer-1kf4dsk-container { display:block!important; }
+}
+@media(max-width:809.98px) and (prefers-reduced-motion:reduce) {
+  .framer-IASbz[data-project-card] .framer-1vx72v1 { position:relative; top:0; height:100%; }
+  .framer-IASbz[data-project-card] .framer-3omie4 { position:relative; }
 }
 @media(prefers-color-scheme:dark) {
   #hero .framer-text,footer .framer-btr6vd p { color:#f5f3ee!important; }
@@ -397,3 +419,4 @@ html.page-transition-uncovering::after {
   html.page-transition-preparing main { visibility:visible; }
   html.page-transition-leaving::after,html.page-transition-arriving::after,html.page-transition-uncovering::after { display:none; }
 }
+

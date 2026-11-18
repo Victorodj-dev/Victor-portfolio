@@ -3,6 +3,7 @@ import Lenis from './lenis.mjs';
 
 export function initSmoothScroll(reducedMotion,onScroll=()=>{}) {
   let engine=null,observer=null;
+  const nativeScroll=matchMedia('(max-width:809.98px), (hover:none) and (pointer:coarse)');
   const animations=new Set();
   const revealed=new WeakSet();
   const targets=[...document.querySelectorAll(
@@ -14,12 +15,15 @@ export function initSmoothScroll(reducedMotion,onScroll=()=>{}) {
     engine?.destroy();engine=null;
   };
   const start=()=>{
-    if(reducedMotion.matches||engine)return;
-    engine=new Lenis({
-      autoRaf:true,autoResize:true,lerp:.10,smoothWheel:true,syncTouch:false,
-      allowNestedScroll:true,anchors:false,stopInertiaOnNavigate:true
-    });
-    engine.on('scroll',onScroll);
+    if(reducedMotion.matches||observer)return;
+    // Touch momentum and sticky layout stay in the browser's own scroll pipeline.
+    if(!nativeScroll.matches) {
+      engine=new Lenis({
+        autoRaf:true,autoResize:true,lerp:.10,smoothWheel:true,syncTouch:false,
+        allowNestedScroll:true,anchors:false,stopInertiaOnNavigate:true
+      });
+      engine.on('scroll',onScroll);
+    }
     observer=new IntersectionObserver(entries=>{
       entries.forEach(({target,isIntersecting})=>{
         if(!isIntersecting||revealed.has(target))return;
@@ -58,14 +62,18 @@ export function initSmoothScroll(reducedMotion,onScroll=()=>{}) {
     });
   };
   const onPreference=()=>{if(reducedMotion.matches)stop();else start();};
+  const onInputChange=()=>{stop();start();};
   document.addEventListener('click',onAnchor);
   reducedMotion.addEventListener('change',onPreference);
+  nativeScroll.addEventListener('change',onInputChange);
   window.addEventListener('pagehide',stop);
   window.addEventListener('pageshow',start);
   start();
   return ()=>{
     stop();document.removeEventListener('click',onAnchor);
     reducedMotion.removeEventListener('change',onPreference);
+    nativeScroll.removeEventListener('change',onInputChange);
     window.removeEventListener('pagehide',stop);window.removeEventListener('pageshow',start);
   };
 }
+
