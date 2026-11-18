@@ -48,15 +48,6 @@
     if(reduced.matches)pauseAll();else visibleVideos.forEach(playPreview);
   });
   mobile.addEventListener('change',()=>videos.forEach(playPreview));
-  // Measure only when the intro's content changes, never during a scroll frame.
-  const homeHero=document.querySelector('body[data-page="home"] #hero');
-  if(homeHero) {
-    const heroSize=new ResizeObserver(([entry])=>{
-      const height=entry.borderBoxSize?.[0]?.blockSize??homeHero.offsetHeight;
-      homeHero.style.setProperty('--home-hero-height',`${height}px`);
-    });
-    heroSize.observe(homeHero);
-  }
   // Load the portrait's local fluid renderer only on the home page.
   const portrait=document.querySelector('.fluid-fallback');
   if(portrait) {

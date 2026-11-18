@@ -77,12 +77,24 @@
     let restored=false;
     const restore=()=>{if(restored)return;restored=true;active.forEach(a=>a.cancel());el.innerHTML=original;restorers.delete(restore);};
     restorers.add(restore);
+    // Release measured line widths after the entrance so later font/layout
+    // changes can never leave text trapped in a clipped, non-wrapping line.
+    Promise.allSettled(active.map(animation=>animation.finished)).then(restore);
     return lines.length;
   };
   const revealEntry=(layoutReady)=>{
     if(reduced.matches||!document.body.animate)return;
     let line=0;
     if(layoutReady)document.querySelectorAll('main h1:not(.sr-only):not(.information-masthead-name),#hero .framer-5v7mhw p').forEach(el=>{
+      if(el.closest('#hero')&&matchMedia('(max-width:809.98px)').matches) {
+        // Keep mobile paragraphs intact; Safari must own their line wrapping.
+        track(el.animate([
+          {transform:'translate3d(0,12px,0)',opacity:0},
+          {transform:'translate3d(0,0,0)',opacity:1}
+        ],{duration:900,delay:80+line*90,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}));
+        line++;
+        return;
+      }
       line+=revealLines(el,80+line*120);
     });
     const mediaTargets=new Set();
@@ -242,3 +254,4 @@
   },{passive:true});
   reduced.addEventListener('change',()=>{if(reduced.matches){clean();release();}});
 })();
+
