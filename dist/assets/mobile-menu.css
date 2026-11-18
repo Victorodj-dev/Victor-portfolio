@@ -68,6 +68,8 @@
   }
   .mobile-menu-list [aria-current], .mobile-menu-list :is(a,button):is(:hover,:focus-visible) { color:#fff; }
   .mobile-menu-list :focus-visible, .mobile-menu-close:focus-visible { outline-offset:-2px; }
+  html[data-menu-input="pointer"] :is(.mobile-menu-toggle,.mobile-menu-close):focus,
+  :is(.mobile-menu-toggle,.mobile-menu-close):focus:not(:focus-visible) { outline:none; }
   .mobile-menu-mask {
     /* Keep the reveal mask as wide as the row so tight tracking cannot crop the last glyph. */
     flex:1 1 0; min-width:0; overflow:hidden;
@@ -98,3 +100,4 @@
 @media(prefers-reduced-motion:reduce) {
   .mobile-menu[open] .mobile-menu-label, .page-transition-leaving .mobile-menu[open]::after { animation:none; }
 }
+

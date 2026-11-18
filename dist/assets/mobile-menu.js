@@ -17,8 +17,9 @@
     if(menu.open)menu.close();
     toggle.setAttribute('aria-expanded','false');
   };
-  const open=()=>{
+  const open=event=>{
     if(!mobile.matches||menu.open||root.classList.contains('page-transition-leaving'))return;
+    root.dataset.menuInput=event?.detail===0?'keyboard':'pointer';
     menu.showModal();
     menu.scrollTop=0;
     toggle.setAttribute('aria-expanded','true');
@@ -44,6 +45,13 @@
     if(mobile.matches)toggle.focus({preventScroll:true});
   };
   toggle.addEventListener('click',open);
+  // Dialog autofocus can look keyboard-triggered on Safari even after a tap.
+  document.addEventListener('pointerdown',event=>{
+    if(event.target.closest?.('.mobile-menu,.mobile-menu-toggle'))root.dataset.menuInput='pointer';
+  },{passive:true});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Tab')root.dataset.menuInput='keyboard';
+  });
   closeButton.addEventListener('click',close);
   menu.querySelector('.mobile-menu-blogs').addEventListener('click',event=>event.currentTarget.focus());
   menu.addEventListener('cancel',event=>{event.preventDefault();close();});
@@ -64,3 +72,4 @@
   toggle.hidden=false;
   root.classList.add('has-mobile-menu');
 })();
+
