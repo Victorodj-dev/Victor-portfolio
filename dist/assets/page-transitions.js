@@ -208,8 +208,8 @@
     if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return null;
     const url=new URL(link.href,location.href);
     if(!/^https?:$/.test(url.protocol)||url.origin!==location.origin)return null;
-    // Static routes are directories; avoid a redirect during the covered handoff.
-    if(!url.pathname.endsWith('/')&&!url.pathname.split('/').at(-1).includes('.'))url.pathname+='/';
+    // Match the site's canonical URLs so transitions do not take an extra redirect.
+    if(url.pathname!=='/')url.pathname=url.pathname.replace(/\/+$/,'');
     return url;
   };
   const warmIntent=event=>{
