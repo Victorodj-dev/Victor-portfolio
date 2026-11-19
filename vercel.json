@@ -8,10 +8,85 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
+    }
+  ],
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "victor-portfolio-sage.vercel.app"
+        }
+      ],
+      "destination": "https://victorodj.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "victor-portfolio-victorodj.vercel.app"
+        }
+      ],
+      "destination": "https://victorodj.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/works/index.html",
+      "destination": "/works",
+      "permanent": true
+    },
+    {
+      "source": "/works/backyard/index.html",
+      "destination": "/works/backyard",
+      "permanent": true
+    },
+    {
+      "source": "/works/manny/index.html",
+      "destination": "/works/manny",
+      "permanent": true
+    },
+    {
+      "source": "/works/prolign/index.html",
+      "destination": "/works/prolign",
+      "permanent": true
+    },
+    {
+      "source": "/works/splendly/index.html",
+      "destination": "/works/splendly",
+      "permanent": true
+    },
+    {
+      "source": "/works/splendly-web/index.html",
+      "destination": "/works/splendly-web",
+      "permanent": true
+    },
+    {
+      "source": "/works/zenith-studio/index.html",
+      "destination": "/works/zenith-studio",
+      "permanent": true
     }
   ]
 }

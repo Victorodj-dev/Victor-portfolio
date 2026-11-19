@@ -22,14 +22,17 @@ This export contains the current website files, not the original Git history.
 - Install command: none
 - Environment variables: none
 
-Before deploying, configure Vercel Authentication for All Deployments and
-verify access while signed out. The existing site's private access settings
-do not transfer with the source code.
+The production site is public at https://victorodj.vercel.app/.
+Keep deployment previews protected using the existing Vercel project settings.
 
-## Before public launch
+## Search visibility
 
-The current noindex metadata and robots.txt block indexing. Keep them during
-private testing, then update them after public launch is approved.
-Update Open Graph URLs from the earlier preview hostname to the final URL.
-Translate dist/_headers rules into Vercel configuration if those headers are needed.
-Test all nine routes directly and by navigation, including page refreshes.
+Production pages allow indexing and use canonical URLs, unique search metadata,
+structured data and a public sitemap. See SEO.md for Search Console setup and
+ongoing content work. Search Console verification and sitemap submission require
+the owner's Google account and have not been performed by this repository.
+
+Run `python scripts/check-seo.py` before publishing and
+`python scripts/check-seo.py --live` after deployment. Keep both vercel.json and
+dist/_headers free of blanket production noindex rules.
+
