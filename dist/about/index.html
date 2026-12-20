@@ -101,7 +101,7 @@
 <section id="tool-match" aria-labelledby="tm-title">
 <div class="tm-stage">
 <h2 id="tm-title" class="portrait-caption-count">Tools I Work With <span class="tm-count">06</span></h2>
-<p>Tap or drag a logo.</p>
+<p hidden></p>
 <div class="tm-tools"></div>
 </div>
 <div class="tm-play">
@@ -256,14 +256,14 @@
   el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
    if(active?.body!==b||active.id!==e.pointerId)return;
    const drag=active.moved,stale=performance.now()-active.t>110;
-   active=null;el.style.zIndex='';tip.textContent='Tap or drag a logo.';
+   active=null;el.style.zIndex='';tip.textContent='';
    if(reduced.matches){b.vx=b.vy=b.w=0;draw(b);return}
    if(e.type!=='pointerup'||stale){b.vx=b.vy=b.w=0}
    if(!drag&&e.type==='pointerup')kick(b);else wake();
   };
   el.onclick=e=>{if(e.detail===0)kick(b)};
   el.onfocus=el.onpointerenter=()=>{if(!active)tip.textContent=el.title};
-  el.onblur=el.onpointerleave=()=>{if(!active)tip.textContent='Tap or drag a logo.'};
+  el.onblur=el.onpointerleave=()=>{if(!active)tip.textContent=''};
  });
  new ResizeObserver(resize).observe(list);
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else if(frame){cancelAnimationFrame(frame);frame=last=0}}).observe(list);
