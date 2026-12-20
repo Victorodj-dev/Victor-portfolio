@@ -3,12 +3,13 @@ import Lenis from './lenis.mjs';
 
 export function initSmoothScroll(reducedMotion,onScroll=()=>{}) {
   let engine=null,observer=null;
+  const home=document.body.dataset.page==='home';
   const nativeScroll=matchMedia('(max-width:809.98px), (hover:none) and (pointer:coarse)');
   const animations=new Set();
   const revealed=new WeakSet();
   const targets=[...document.querySelectorAll(
     'main h1:not(.information-masthead-name):not([data-page-entry]), main [data-framer-background-image-wrapper], footer [data-framer-name="Contact"]'
-  )].filter(target=>!target.closest('#hero,[data-page-entry-media]')&&!target.querySelector('.fluid-fallback')&&!target.querySelector('[data-page-entry-media]'));
+  )].filter(target=>!target.closest('#hero,[data-page-entry-media]')&&!target.querySelector('.fluid-fallback')&&!target.querySelector('[data-page-entry-media]')&&(!home||!target.closest('[data-project-card]')));
   const stop=()=>{
     observer?.disconnect();observer=null;
     animations.forEach(animation=>animation.cancel());animations.clear();
@@ -19,7 +20,8 @@ export function initSmoothScroll(reducedMotion,onScroll=()=>{}) {
     // Touch momentum and sticky layout stay in the browser's own scroll pipeline.
     if(!nativeScroll.matches) {
       engine=new Lenis({
-        autoRaf:true,autoResize:true,lerp:.10,smoothWheel:true,syncTouch:false,
+        autoRaf:true,autoResize:true,lerp:home?.075:.10,smoothWheel:true,syncTouch:false,
+        wheelMultiplier:home?.94:1,
         allowNestedScroll:true,anchors:false,stopInertiaOnNavigate:true
       });
       engine.on('scroll',onScroll);
@@ -30,9 +32,9 @@ export function initSmoothScroll(reducedMotion,onScroll=()=>{}) {
         revealed.add(target);observer?.unobserve(target);
         if(reducedMotion.matches||!target.animate)return;
         const animation=target.animate([
-          {opacity:.25,transform:'translate3d(0,20px,0)'},
+          {opacity:home?.72:.25,transform:home?'translate3d(0,12px,0)':'translate3d(0,20px,0)'},
           {opacity:1,transform:'translate3d(0,0,0)'}
-        ],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'});
+        ],{duration:home?760:650,easing:'cubic-bezier(.22,1,.36,1)'});
         animations.add(animation);
         animation.finished.then(()=>animations.delete(animation),()=>animations.delete(animation));
       });

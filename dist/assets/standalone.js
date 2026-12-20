@@ -18,6 +18,7 @@
   setInterval(updateClock,30000);
   // Load only visible previews, avoiding concurrent downloads for hidden variants.
   const mobile=matchMedia('(max-width:809.98px)');
+  const home=document.body.dataset.page==='home';
   const videos = [...document.querySelectorAll('video')];
   const visibleVideos=new Set();
   const playPreview=video=>{
@@ -72,9 +73,10 @@
     backgrounds:[...card.querySelectorAll('.framer-75yplg [style*="transform-origin:50% 50%"]')]
   }));
   const visibleShowcases=new Set();
-  let frame=0;
+  let frame=0,lastHomeY=null;
   const paintScroll=()=>{
     frame=0;
+    if(home)lastHomeY=window.scrollY;
     if(stage&&track&&innerWidth>=1200&&!reduced.matches){
       const progress=Math.min(distance,Math.max(0,-stage.getBoundingClientRect().top));
       track.style.transform=`translate3d(${-progress}px,0,0)`;
@@ -100,11 +102,17 @@
   const showcaseObserver=new IntersectionObserver(entries=>{
     entries.forEach(({target,isIntersecting})=>{
       const item=showcases.find(({card})=>card===target);
-      if(isIntersecting&&target.getBoundingClientRect().width>0)visibleShowcases.add(item);
+      if(!item)return;
+      const visible=isIntersecting&&target.getBoundingClientRect().width>0;
+      if(visible)visibleShowcases.add(item);
       else visibleShowcases.delete(item);
+      // Promote only nearby motion layers; keep the rest of the project media lightweight.
+      if(home){
+        for(const layer of [item.foreground,...item.backgrounds])if(layer)layer.style.willChange=visible&&!mobile.matches&&!reduced.matches?'transform':'';
+      }
     });
     requestPaint();
-  });
+  },{rootMargin:home?'140px 0px':'0px'});
   showcases.forEach(({card})=>showcaseObserver.observe(card));
   const resetMotion=()=>{
     showcases.forEach(({foreground,backgrounds})=>{
@@ -113,7 +121,7 @@
     });
     requestPaint();
   };
-  addEventListener('scroll',requestPaint,{passive:true});
+  addEventListener('scroll',()=>{if(!home||lastHomeY!==window.scrollY)requestPaint();},{passive:true});
   addEventListener('resize',()=>{sizeScroll();requestPaint();},{passive:true});
   reduced.addEventListener('change',()=>{sizeScroll();resetMotion();});
   mobile.addEventListener('change',resetMotion);
@@ -121,9 +129,15 @@
   document.fonts.ready.then(()=>{sizeScroll();requestPaint();});
   requestPaint();
   // Shared smooth scrolling and restrained reveals on every page.
-  import('/assets/smooth-scroll.js?v=mobile-native-1').then(async ({initSmoothScroll})=>{
+  import('/assets/smooth-scroll.js?v=home-easing-1').then(async ({initSmoothScroll})=>{
     await window.siteTransitionReady;
-    initSmoothScroll(reduced,requestPaint);
+    initSmoothScroll(reduced,()=>{
+      if(!home||mobile.matches||reduced.matches){requestPaint();return;}
+      // Lenis has just updated the scroll position in this animation frame.
+      // Paint dependent transforms now, not a frame later.
+      if(frame)cancelAnimationFrame(frame);
+      paintScroll();
+    });
   }).catch(()=>{});
 })();
 
