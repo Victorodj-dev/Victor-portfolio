@@ -33,8 +33,16 @@
 #tool-match p{font-size:15px;color:#aaa;line-height:1.4}
 #tool-match .tm-stage p{margin-top:12px}
 .tm-tools{position:absolute;inset:0;pointer-events:none}
-#tool-match .tm-logo{position:absolute;bottom:0;left:0;width:min(14%,clamp(86px,8.3vw,150px));aspect-ratio:1;display:grid;place-items:center;background:#e7e7e7;color:#090909;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;transition:background .25s,color .25s;will-change:transform}
-#tool-match .tm-logo:nth-child(even){background:#232323;color:#f4f4f4;border:1px solid #424242}
+#tool-match .tm-logo{position:absolute;bottom:0;left:0;width:min(14%,clamp(86px,8.3vw,150px));aspect-ratio:1;display:grid;place-items:center;background:#171717;color:white;border:1px solid #ffffff20;border-radius:24%;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;transition:background .25s,color .25s;will-change:transform;box-shadow:0 5px 14px #0004}
+#tool-match .tm-logo[data-tool="framer"]{background:#0055ff;color:#fff;border-color:#ffffff19}
+#tool-match .tm-logo[data-tool="figma"]{background:#1e1e1e;border-color:#ffffff22}
+#tool-match .tm-logo[data-tool="chatgpt"]{background:#fff;color:#101010;border-color:transparent}
+#tool-match .tm-logo[data-tool="claude"]{background:#d97757;color:#fff;border-color:transparent}
+#tool-match .tm-logo[data-tool="github"]{background:#fff;color:#181717;border-color:transparent;border-radius:50%}
+#tool-match .tm-logo[data-tool="vercel"]{background:#000;color:#fff;border-color:#ffffff34;border-radius:50%}
+#tool-match .tm-logo svg{width:57%;height:57%}
+#tool-match .tm-logo[data-tool="github"] svg{width:94%;height:94%}
+#tool-match .tm-logo[data-tool="vercel"] svg{width:59%;height:59%}
 #tool-match .tm-logo:active{cursor:grabbing;z-index:2}
 #tool-match .tm-logo:focus-visible{outline-color:currentColor}
 #tool-match .tm-logo.found:after{content:'✓';position:absolute;top:4%;right:7%;font-size:clamp(9px,1vw,14px)}
@@ -108,8 +116,9 @@
   el.type='button';
   el.className='tm-logo';
   el.title=name;
+  el.dataset.tool=name.toLowerCase();
   el.setAttribute('aria-label','Nudge '+name);
-  el.innerHTML=mark(i);
+  el.innerHTML=name==="Figma"?"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"24 0 86 129\"><path fill=\"#0acf83\" d=\"M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129zm0 0\"/><path fill=\"#a259ff\" d=\"M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5zm0 0\"/><path fill=\"#f24e1e\" d=\"M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5zm0 0\"/><path fill=\"#ff7262\" d=\"M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0\"/><path fill=\"#1abcfe\" d=\"M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5 76.6 43 88.5 43 110 52.6 110 64.5zm0 0\"/></svg>":mark(i);
   list.append(el);
   return el;
  });
