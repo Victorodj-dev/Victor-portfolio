@@ -50,7 +50,10 @@
 #tool-match svg{width:53%;height:53%;fill:currentColor;pointer-events:none}
 .tm-play{border-left:1px solid var(--line);display:flex;flex-direction:column}
 .tm-bar,.tm-foot{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,1.6vw,30px);min-height:68px;gap:10px;font-size:14px;color:#aaa;font-variant-numeric:tabular-nums}
-#tool-match h3{font-size:clamp(20px,1.6vw,30px);color:#eee;letter-spacing:-.04em;margin-right:auto}
+#tool-match h3.portrait-caption-count{font-size:12px;line-height:1;letter-spacing:normal;margin-right:auto}
+#tool-match .tm-bar{justify-content:flex-end;flex-wrap:wrap;gap:6px;padding-block:10px}
+#tool-match .tm-bar .portrait-caption-count{font-size:12px;line-height:1;letter-spacing:normal;white-space:nowrap}
+@media(max-width:380px){#tool-match .tm-bar .portrait-caption-count{padding-inline:7px;gap:7px}}
 .tm-bar b{font-weight:400;color:#eee}
 .tm-grid{display:grid;grid-template-columns:repeat(4,1fr);flex:1;background:var(--line);gap:1px;border-block:1px solid var(--line)}
 #tool-match .tm-card{display:grid;place-items:center;min-width:0;min-height:clamp(100px,9vw,155px);background:#121212;transition:background .2s,color .2s}
@@ -105,7 +108,7 @@
 <div class="tm-tools"></div>
 </div>
 <div class="tm-play">
-<div class="tm-bar"><h3>Memory Match</h3><span>Moves <b id="tm-moves">0</b></span><span>Pairs <b id="tm-pairs">0 / 6</b></span></div>
+<div class="tm-bar"><h3 class="portrait-caption-count">Memory Match</h3><span class="portrait-caption-count">Moves <b id="tm-moves" class="tm-count">00</b></span><span class="portrait-caption-count">Pairs <b id="tm-pairs" class="tm-count">00 / 06</b></span></div>
 <div class="tm-grid" role="group" aria-label="Memory cards"></div>
 <div class="tm-foot"><p aria-live="polite">Find all six pairs.</p><button type="button" class="tm-reset">↻ Shuffle</button></div>
 <div class="sr-only" role="status"></div>
@@ -271,8 +274,8 @@
  resize();
  let first,timer,moves,pairs;
  function score(){
-  root.querySelector('#tm-moves').textContent=moves;
-  root.querySelector('#tm-pairs').textContent=pairs+' / 6';
+  root.querySelector('#tm-moves').textContent=String(moves).padStart(2,'0');
+  root.querySelector('#tm-pairs').textContent=String(pairs).padStart(2,'0')+' / 06';
  }
  function start(){
   clearTimeout(timer);
