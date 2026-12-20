@@ -23,34 +23,36 @@
 <link rel="canonical" href="https://victorodj.vercel.app/about"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://victorodj.vercel.app/#website","url":"https://victorodj.vercel.app/","name":"Victor O. — Visual Designer & Design Engineer","alternateName":"Victorodj","inLanguage":"en","publisher":{"@id":"https://victorodj.vercel.app/#person"}},{"@type":"Person","@id":"https://victorodj.vercel.app/#person","name":"Victor Akinkunmi","alternateName":["Victor O.","Victorodj"],"url":"https://victorodj.vercel.app/","jobTitle":["Visual Designer","Design Engineer","Framer Developer"],"description":"Visual designer and design engineer based in Lagos, creating brands, websites and digital experiences.","homeLocation":{"@type":"Place","name":"Lagos, Nigeria"},"knowsAbout":["Product Design","UI/UX Design","Visual Identity","Graphic Design","Web Design","Framer Development"],"sameAs":["https://www.linkedin.com/in/victor-akinkummi-13464a23a/","https://layers.to/victorodj","https://medium.com/@victorodj07"]},{"@type":"BreadcrumbList","@id":"https://victorodj.vercel.app/about#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://victorodj.vercel.app/"},{"@type":"ListItem","position":2,"name":"Information","item":"https://victorodj.vercel.app/about"}]},{"@type":"ProfilePage","@id":"https://victorodj.vercel.app/about#webpage","url":"https://victorodj.vercel.app/about","name":"About Victor Akinkunmi | Designer & Framer Developer","description":"Meet Victor Akinkunmi (Victor O.), a visual designer and design engineer creating visual identities, websites and thoughtful digital experiences.","inLanguage":"en","isPartOf":{"@id":"https://victorodj.vercel.app/#website"},"about":{"@id":"https://victorodj.vercel.app/#person"},"mainEntity":{"@id":"https://victorodj.vercel.app/#person"},"breadcrumb":{"@id":"https://victorodj.vercel.app/about#breadcrumb"}}]}</script>
 <style>
-#tool-match{max-width:1060px;margin:clamp(84px,10vw,170px) auto;color:var(--site-fg);font-family:inherit;--rule:#303030}
+#tool-match{margin:clamp(72px,9vw,160px) -20px;display:grid;grid-template-columns:1fr clamp(390px,36vw,620px);background:#0d0d0d;color:var(--site-fg);--line:#353535;border-block:1px solid var(--line);letter-spacing:-.025em}
 #tool-match *{box-sizing:border-box}
-#tool-match h2{font-family:inherit;font-size:clamp(38px,5vw,76px);font-weight:400;line-height:1.05;text-align:center;letter-spacing:-.06em;margin:0}
-#tool-match p{color:#aaa;font-size:16px;line-height:1.4;text-align:center;letter-spacing:-.025em;margin:12px 0 clamp(34px,5vw,68px)}
-.tm-layout{display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(44px,7vw,110px);align-items:start}
-.tm-bar{display:flex;align-items:center;gap:18px;font-size:14px;color:#aaa;font-variant-numeric:tabular-nums;min-height:42px;letter-spacing:-.02em}
-.tm-bar b{font-weight:400;color:var(--site-fg)}
-#tool-match button{border-radius:0;cursor:pointer;color:inherit;font:inherit;touch-action:manipulation;appearance:none;padding:0}
-#tool-match button:focus-visible{outline:2px solid white;outline-offset:2px}
-#tool-match .tm-reset{background:none;border:none;color:var(--site-fg);margin-left:auto;min-height:42px}
-.tm-reset:hover{text-decoration:underline;text-underline-offset:4px}
-.tm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,.65vw,10px)}
-#tool-match .tm-card{aspect-ratio:1;width:100%;display:grid;place-items:center;background:var(--site-soft);border:1px solid #282828;transition:background .22s,color .22s,border-color .22s}
-.tm-card:empty:before{content:"";width:17%;aspect-ratio:1;background:repeating-linear-gradient(115deg,#888 0 1px,transparent 1px 4px);transform:skew(-12deg)}
-@media(hover:hover){#tool-match .tm-card:empty:hover{background:#303030;border-color:#666}}
-#tool-match .tm-card.open{background:#e5e5e5;color:#080808}
-#tool-match .tm-card.found{background:#101010;color:#dedede;border-color:#555;cursor:default}
-.tm-mark{display:grid;place-items:center;font:500 clamp(21px,3vw,40px)/1 "Funnel Sans",Helvetica,sans-serif;letter-spacing:-.06em}
-.tm-card .tm-mark{animation:tm-in .24s ease-out}
+#tool-match button{appearance:none;padding:0;color:inherit;font:inherit;background:none;cursor:pointer;border:0;border-radius:0;touch-action:manipulation}
+#tool-match button:focus-visible{outline:2px solid white;outline-offset:-4px}
+.tm-stage{position:relative;overflow:hidden;min-width:0;min-height:310px;padding:clamp(22px,2.6vw,48px)}
+#tool-match h2,#tool-match h3,#tool-match p{margin:0;font-family:inherit;font-weight:400}
+#tool-match h2{font-size:clamp(36px,4.25vw,80px);line-height:1.05;letter-spacing:-.06em}
+#tool-match p{font-size:15px;color:#aaa;line-height:1.4}
+#tool-match .tm-stage p{margin-top:12px}
+.tm-tools{position:absolute;inset:0;pointer-events:none}
+#tool-match .tm-logo{position:absolute;bottom:0;left:0;width:min(14%,clamp(86px,8.3vw,150px));aspect-ratio:1;display:grid;place-items:center;background:#e7e7e7;color:#090909;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;transition:background .25s,color .25s;will-change:transform}
+#tool-match .tm-logo:nth-child(even){background:#232323;color:#f4f4f4;border:1px solid #424242}
+#tool-match .tm-logo:active{cursor:grabbing;z-index:2}
+#tool-match .tm-logo:focus-visible{outline-color:currentColor}
+#tool-match .tm-logo.found:after{content:'✓';position:absolute;top:4%;right:7%;font-size:clamp(9px,1vw,14px)}
+#tool-match svg{width:53%;height:53%;fill:currentColor;pointer-events:none}
+.tm-play{border-left:1px solid var(--line);display:flex;flex-direction:column}
+.tm-bar,.tm-foot{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,1.6vw,30px);min-height:68px;gap:10px;font-size:14px;color:#aaa;font-variant-numeric:tabular-nums}
+#tool-match h3{font-size:clamp(20px,1.6vw,30px);color:#eee;letter-spacing:-.04em;margin-right:auto}
+.tm-bar b{font-weight:400;color:#eee}
+.tm-grid{display:grid;grid-template-columns:repeat(4,1fr);flex:1;background:var(--line);gap:1px;border-block:1px solid var(--line)}
+#tool-match .tm-card{display:grid;place-items:center;min-width:0;min-height:clamp(100px,9vw,155px);background:#121212;transition:background .2s,color .2s}
+.tm-card:empty:before{content:"";width:21%;aspect-ratio:1;background:repeating-linear-gradient(115deg,#888 0 1px,transparent 1px 4px);transform:skew(-12deg)}
+#tool-match .tm-card.open{background:#eee;color:#080808}
+#tool-match .tm-card.found{background:#222;color:#ccc;cursor:default}
+.tm-card svg{animation:tm-in .24s ease-out}
 @keyframes tm-in{from{opacity:0;transform:rotateY(75deg)}}
-#tool-match h3{margin:0;text-transform:uppercase;font-size:12px;font-weight:400;letter-spacing:-.025em}
-.tm-row{display:flex;align-items:center;gap:14px;border-top:1px solid var(--rule);padding:0 2px;min-height:clamp(51px,5.6vw,67px);font-size:clamp(18px,2vw,25px);letter-spacing:-.04em}
-.tm-row:last-child{border-bottom:1px solid var(--rule)}
-.tm-row .tm-mark{font-size:19px;width:28px;color:#999}
-.tm-row small{margin-left:auto;font-size:14px;letter-spacing:-.02em;color:#999}
-.tm-row.found .tm-mark,.tm-row.found small{color:white}
-.tm-row.found:after{content:"✓";font-size:15px}
-@media(max-width:760px){.tm-layout{grid-template-columns:1fr;gap:36px}#tool-match{max-width:510px}.tm-bar{gap:12px}.tm-row{min-height:56px}}
+#tool-match .tm-reset{white-space:nowrap;min-height:44px;color:#eee}
+@media(hover:hover){#tool-match .tm-card:empty:hover{background:#252525}.tm-reset:hover{text-decoration:underline;text-underline-offset:4px}}
+@media(max-width:800px){#tool-match{grid-template-columns:100%}.tm-stage{min-height:clamp(260px,61vw,380px)}#tool-match .tm-logo{width:min(14%,108px)}.tm-play{border:0;border-top:1px solid var(--line)}#tool-match .tm-card{min-height:0;aspect-ratio:1;width:100%}.tm-bar,.tm-foot{min-height:60px;font-size:13px}#tool-match p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#tool-match *{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -79,30 +81,91 @@
 <section aria-label="Selected design work" aria-roledescription="carousel" class="work-cube" data-work-cube=""><div class="work-cube-viewport"><div class="work-cube-stage"><figure class="work-cube-face"><img alt="Restaurant website displayed on a laptop in a warm interior" decoding="async" height="1040" src="/assets/information-work-07.webp" width="1600"/></figure><figure aria-hidden="true" class="work-cube-face is-next"><img alt="Dark product dashboard on a laptop against an orange background" decoding="async" height="1040" src="/assets/information-work-08.webp" width="1600"/></figure></div><div aria-label="Choose work image" class="work-cube-progress"><button aria-label="Show work image 1 of 7" data-work-slide="0" type="button"><i aria-hidden="true"></i></button><button aria-label="Show work image 2 of 7" data-work-slide="1" type="button"><i aria-hidden="true"></i></button><button aria-label="Show work image 3 of 7" data-work-slide="2" type="button"><i aria-hidden="true"></i></button><button aria-label="Show work image 4 of 7" data-work-slide="3" type="button"><i aria-hidden="true"></i></button><button aria-label="Show work image 5 of 7" data-work-slide="4" type="button"><i aria-hidden="true"></i></button><button aria-label="Show work image 6 of 7" data-work-slide="5" type="button"><i aria-hidden="true"></i></button><button aria-label="Show work image 7 of 7" data-work-slide="6" type="button"><i aria-hidden="true"></i></button></div><button aria-pressed="false" class="work-cube-pause" type="button">Pause slideshow</button></div><script data-work-slides="" type="application/json">[{"src": "/assets/information-work-07.webp", "alt": "Restaurant website displayed on a laptop in a warm interior"}, {"src": "/assets/information-work-08.webp", "alt": "Dark product dashboard on a laptop against an orange background"}, {"src": "/assets/information-work-09.webp", "alt": "Mobile analytics dashboard on a phone beside a window"}, {"src": "/assets/information-work-10.webp", "alt": "Mobile payment experience with a bank card"}, {"src": "/assets/information-work-11.webp", "alt": "Dark mobile interface held in a hand"}, {"src": "/assets/information-work-12.webp", "alt": "Mobile finance interface above a stone surface"}, {"src": "/assets/information-work-13.webp", "alt": "Product website on a laptop set on dark rocks"}]</script></section>
 </div></div>
 <section id="tool-match" aria-labelledby="tm-title">
-<h2 id="tm-title">Memory match</h2>
-<p aria-live="polite">Flip two cards at a time to find all six pairs.</p>
-<div class="tm-layout">
-<div>
-<div class="tm-bar"><span>Moves <b id="tm-moves">0</b></span><span>Pairs <b id="tm-pairs">0 / 6</b></span><button type="button" class="tm-reset">↻ Shuffle</button></div>
-<div class="tm-grid" role="group" aria-label="Memory cards"></div>
-<div class="sr-only" role="status"></div>
+<div class="tm-stage">
+<h2 id="tm-title">Tools I Work With</h2>
+<p>Tap or drag a logo.</p>
+<div class="tm-tools"></div>
 </div>
-<div><h3 class="tm-bar">Tools I work with</h3><div class="tm-tools"></div></div>
+<div class="tm-play">
+<div class="tm-bar"><h3>Memory Match</h3><span>Moves <b id="tm-moves">0</b></span><span>Pairs <b id="tm-pairs">0 / 6</b></span></div>
+<div class="tm-grid" role="group" aria-label="Memory cards"></div>
+<div class="tm-foot"><p aria-live="polite">Find all six pairs.</p><button type="button" class="tm-reset">↻ Shuffle</button></div>
+<div class="sr-only" role="status"></div>
 </div>
 </section>
 <script>
 (() => {
  const root=document.querySelector('#tool-match');
  const grid=root.querySelector('.tm-grid'), list=root.querySelector('.tm-tools');
- const hint=root.querySelector('p'), status=root.querySelector('[role=status]'), reset=root.querySelector('.tm-reset');
+ const hint=root.querySelector('.tm-foot p'), status=root.querySelector('[role=status]'), reset=root.querySelector('.tm-reset');
  const instructions=hint.textContent;
- const tools=[
-  ['Figma','Interface design','<svg width=".8em" height="1.2em" viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1H5.5a4.5 4.5 0 0 0 0 9H10V1h4.5a4.5 4.5 0 0 1 0 9H10v9H5.5a4.5 4.5 0 0 1 0-9M10 19v4.5a4.5 4.5 0 1 1-4.5-4.5"/><circle cx="14.5" cy="14.5" r="4.5"/></svg>'],
-  ['Framer','Websites','<svg width=".85em" height="1.2em" viewBox="0 0 20 30" fill="currentColor"><path d="M0 0H20V10ZM0 10H20V20H10V30L0 20Z"/></svg>'],
-  ['Photoshop','Image editing','Ps'],['Codex','Development','&gt;_'],['Claude','Research','✳'],['GitHub','Version control','<svg width="1em" height="1.2em" viewBox="0 0 24 28" stroke="currentColor" stroke-width="2" fill="none"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="23" r="3"/><path d="M6 8V20M18 9C18 18 6 12 6 20"/></svg>']
- ];
- const mark=i=>'<span aria-hidden="true" class="tm-mark">'+tools[i][2]+'</span>';
- list.innerHTML=tools.map(([name,task],i)=>'<div class="tm-row">'+mark(i)+name+'<small>'+task+'</small></div>').join('');
+ // Monochrome marks from Simple Icons 14.15.0
+ const tools=[["Framer","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z\"/></svg>"],["Figma","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z\"/></svg>"],["ChatGPT","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z\"/></svg>"],["Claude","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z\"/></svg>"],["GitHub","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>"],["Vercel","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m12 1.608 12 20.784H0Z\"/></svg>"]];
+ const mark=i=>tools[i][1];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const logos=tools.map(([name],i)=>{
+  const el=document.createElement('button');
+  el.type='button';
+  el.className='tm-logo';
+  el.title=name;
+  el.setAttribute('aria-label','Nudge '+name);
+  el.innerHTML=mark(i);
+  list.append(el);
+  return el;
+ });
+ const slots=logos.slice();
+ const tip=root.querySelector('.tm-stage p');
+ let active=null;
+ function place(el,animate=true){
+  const i=slots.indexOf(el),size=el.offsetWidth;
+  const gap=(list.clientWidth-6*size)/9;
+  const x=gap*(1+i+(i>=3?2:0))+size*i;
+  const angle=[-7,3,-5,6,-3,5][i];
+  const end='translate('+x+'px,-'+Math.ceil(size*.08)+'px) rotate('+angle+'deg)';
+  const from=getComputedStyle(el).transform;
+  el.getAnimations().forEach(a=>a.cancel());
+  el.style.transform=end;
+  if(animate&&!reduced.matches){
+   const lift=Math.min(size*.7,list.clientHeight*.22);
+   el.animate([{transform:from},{transform:'translate('+x+'px,-'+lift+'px) rotate('+(-angle*3)+'deg)',offset:.38},{transform:end,offset:.78},{transform:'translate('+x+'px,-'+size*.15+'px) rotate('+angle+'deg)',offset:.89},{transform:end}],{duration:580,easing:'ease-out'});
+  }
+ }
+ new ResizeObserver(()=>logos.forEach(el=>place(el,false))).observe(list);
+ logos.forEach(el=>{
+  el.onpointerdown=e=>{
+   if(active||e.button!==0)return;
+   el.setPointerCapture(e.pointerId);
+   active={id:e.pointerId,el,x:e.clientX,y:e.clientY,moved:false};
+   tip.textContent=el.title;
+  };
+  el.onpointermove=e=>{
+   if(active?.el!==el||active.id!==e.pointerId)return;
+   if(!active.moved&&Math.hypot(e.clientX-active.x,e.clientY-active.y)<5)return;
+   active.moved=true;
+   const box=list.getBoundingClientRect(),s=el.offsetWidth;
+   const x=Math.max(0,Math.min(box.width-s,e.clientX-box.left-s/2));
+   const y=Math.max(0,Math.min(box.height-s,box.bottom-e.clientY-s/2));
+   el.getAnimations().forEach(a=>a.cancel());
+   el.style.transform='translate('+x+'px,-'+y+'px)';
+   active.xPos=x+s/2;
+  };
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
+   if(active?.el!==el||active.id!==e.pointerId)return;
+   if(active.moved&&e.type==='pointerup'){
+    const target=Math.min(5,Math.floor(active.xPos/list.clientWidth*6));
+    const other=slots[target];
+    slots[slots.indexOf(el)]=other;
+    slots[target]=el;
+    if(other!==el)place(other);
+   }
+   active=null;
+   place(el);
+   tip.textContent='Tap or drag a logo.';
+  };
+  el.onclick=e=>{if(e.detail===0)place(el)};
+  el.onfocus=el.onpointerenter=()=>{if(!active)tip.textContent=el.title};
+  el.onblur=el.onpointerleave=()=>{if(!active)tip.textContent='Tap or drag a logo.'};
+ });
  let first,timer,moves,pairs;
  function score(){
   root.querySelector('#tm-moves').textContent=moves;
@@ -151,6 +214,7 @@
       tile.setAttribute('aria-label',tools[id][0]+', matched');
      }
      list.children[id].classList.add('found');
+     if(!active)place(logos[id]);
      status.textContent=tools[id][0]+' matched. '+pairs+' of 6 pairs.';
      if(pairs===6){hint.textContent='All six pairs matched in '+moves+' moves.';reset.textContent='↻ Play again'}
     }else{
